@@ -1,0 +1,699 @@
+/* ===== ESTILOS GENERALES ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #0d0d0d;
+    color: #e0e0e0;
+}
+
+/* ===== BARRA DE NAVEGACIÓN ===== */
+
+nav {
+    background-color: #111111;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    border-bottom: 3px solid #1a6fff;
+    z-index: 100;
+}
+
+nav .logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav .logo img {
+    height: 40px;
+    vertical-align: middle;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: #aaaaaa;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+nav ul li a:hover {
+    color: white;
+}
+
+nav ul li a.activo {
+    color: #1a6fff;
+    font-weight: bold;
+    border-bottom: 2px solid #1a6fff;
+    padding-bottom: 2px;
+}
+
+nav ul li a.deshabilitado {
+    color: #444;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    border-bottom: 1px solid #1e1e1e;
+    position: relative;
+
+    /* Imagen de fondo */
+    background-image: url('https://images.unsplash.com/photo-1591488320449-011701bb6704?w=1600');
+    background-size: cover;
+    background-position: center;
+}
+
+/*
+  Este overlay oscuro va encima de la imagen
+  para que el texto blanco se lea bien.
+  Sin esto el texto quedaría ilegible.
+*/
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+/* Hace que el contenido quede encima del overlay */
+.hero h1,
+.hero p,
+.hero a {
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 15px;
+    color: white;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero h1 span {
+    color: #1a6fff;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #cccccc;
+    margin-bottom: 35px;
+}
+
+.hero a {
+    background-color: #1a6fff;
+    color: white;
+    padding: 14px 40px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.hero a:hover {
+    background-color: #0055dd;
+}
+
+/* ===== HERO DE PÁGINAS INTERNAS (catálogo, contacto, quiénes somos) ===== */
+
+.hero-pagina {
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+    border-bottom: 1px solid #1e1e1e;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-pagina::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.70);
+}
+
+.hero-pagina h1,
+.hero-pagina p {
+    position: relative;
+}
+
+.hero-pagina h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: white;
+}
+
+.hero-pagina p {
+    font-size: 17px;
+    color: #aaaaaa;
+}
+
+/* Imagen de fondo del catálogo */
+.hero-catalogo {
+    background-image: url('https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=1600');
+}
+
+/* Imagen de fondo del contacto */
+.hero-contacto {
+    background-image: url('https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=1600');
+}
+
+/* Imagen de fondo de quiénes somos */
+.hero-quienes {
+    background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600');
+}
+
+/* ===== SLIDER ===== */
+
+.seccion-slider {
+    background-color: #111111;
+    padding: 50px 0;
+    border-bottom: 1px solid #1e1e1e;
+}
+
+.seccion-slider h2 {
+    text-align: center;
+    color: white;
+    font-size: 24px;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.seccion-slider h2 span {
+    color: #1a6fff;
+}
+
+.slider-contenedor {
+    overflow: hidden;
+}
+
+.slider-pista {
+    display: flex;
+    gap: 20px;
+    padding: 10px 20px;
+    animation: deslizar 25s linear infinite;
+}
+
+.slider-pista:hover {
+    animation-play-state: paused;
+}
+
+.slider-tarjeta {
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 15px;
+    min-width: 200px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+}
+
+.slider-tarjeta:hover {
+    border-color: #1a6fff;
+}
+
+.slider-tarjeta img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.slider-tarjeta p {
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+@keyframes deslizar {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ===== SECCIÓN DE VENTAJAS ===== */
+
+.seccion {
+    padding: 70px 30px;
+    background-color: #0d0d0d;
+}
+
+.seccion h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 40px;
+    color: white;
+    font-weight: 600;
+}
+
+.tarjetas {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.tarjeta {
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 30px 25px;
+    width: 220px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.tarjeta:hover {
+    border-color: #1a6fff;
+    transform: translateY(-4px);
+}
+
+.tarjeta h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: white;
+    font-weight: 600;
+}
+
+.tarjeta p {
+    font-size: 14px;
+    color: #777777;
+    line-height: 1.7;
+}
+
+/* ===== MISIÓN Y VISIÓN ===== */
+
+.mision-vision {
+    padding: 70px 30px;
+    background-color: #111111;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+}
+
+.mision-vision h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 40px;
+    color: white;
+    font-weight: 600;
+}
+
+.mv-grid {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mv-card {
+    background-color: #1a1a1a;
+    border-left: 4px solid #1a6fff;
+    border-radius: 6px;
+    padding: 35px;
+    width: 420px;
+}
+
+.mv-card h3 {
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: white;
+    font-weight: 600;
+}
+
+.mv-card p {
+    font-size: 15px;
+    color: #777777;
+    line-height: 1.8;
+}
+
+/* ===== SECCIÓN QUIÉNES SOMOS ===== */
+
+.sobre-nosotros {
+    background-color: #0d0d0d;
+    color: white;
+    padding: 70px 30px;
+    text-align: center;
+}
+
+.sobre-nosotros h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: white;
+    font-weight: 600;
+}
+
+.sobre-nosotros p {
+    font-size: 16px;
+    color: #777777;
+    max-width: 700px;
+    margin: 0 auto 15px auto;
+    line-height: 1.9;
+}
+
+/* ===== VALORES ===== */
+
+.valores {
+    padding: 70px 30px;
+    background-color: #111111;
+}
+
+.valores h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 40px;
+    color: white;
+    font-weight: 600;
+}
+
+.lista-valores {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.valor-item {
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    padding: 25px;
+    width: 160px;
+    text-align: center;
+    border: 1px solid #2a2a2a;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.valor-item:hover {
+    border-color: #1a6fff;
+    transform: translateY(-4px);
+}
+
+.valor-item span {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.valor-item p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #cccccc;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background-color: #111111;
+    color: #555555;
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    border-top: 1px solid #1e1e1e;
+}
+
+footer a {
+    color: #1a6fff;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+}
+
+/* ===== BOTÓN VOLVER ARRIBA ===== */
+
+#btnArriba {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #1a6fff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    transition: background-color 0.2s;
+}
+
+#btnArriba:hover {
+    background-color: #0055dd;
+}
+
+/* ===== CATÁLOGO ===== */
+
+.contenedor-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 50px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.producto-card {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #2a2a2a;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.producto-card:hover {
+    border-color: #1a6fff;
+    transform: translateY(-6px);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.producto-card h3 {
+    font-size: 1rem;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+.precio {
+    color: #1a6fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.btn-compra {
+    background-color: #1a6fff;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+    font-size: 14px;
+}
+
+.btn-compra:hover {
+    background-color: #0055dd;
+}
+
+/* ===== CONTACTO ===== */
+
+.seccion-contacto {
+    padding: 70px 20px;
+    display: flex;
+    justify-content: center;
+    background-color: #0d0d0d;
+}
+
+.formulario-contenedor {
+    background: #1a1a1a;
+    padding: 45px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid #2a2a2a;
+}
+
+.formulario-contenedor label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.formulario-contenedor input,
+.formulario-contenedor textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    color: #e0e0e0;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.formulario-contenedor input:focus,
+.formulario-contenedor textarea:focus {
+    outline: none;
+    border-color: #1a6fff;
+}
+
+.btn-enviar {
+    width: 100%;
+    background-color: #1a6fff;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-enviar:hover {
+    background-color: #0055dd;
+}
+
+/* ===== MAPA ===== */
+
+.seccion-mapa {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 30px;
+}
+
+.seccion-mapa h2 {
+    color: white;
+    font-size: 26px;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.mapa-contenedor {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    line-height: 0;
+    border: 1px solid #2a2a2a;
+}
+
+.mapa-contenedor iframe {
+    width: 100%;
+    border: none;
+}
+
+/* ===== ESPECIFICACIONES AL PASAR EL MOUSE ===== */
+
+/*
+  La tarjeta necesita position: relative para que
+  el overlay de specs sepa dónde posicionarse.
+*/
+.producto-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/*
+  Este div cubre toda la tarjeta cuando haces hover.
+  Empieza invisible (opacity: 0) y aparece al pasar el mouse.
+*/
+.specs-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    height: calc(100% - 70px);
+    background-color: rgba(10, 10, 30, 0.93);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Al pasar el mouse encima de la tarjeta, el overlay aparece */
+.producto-card:hover .specs-overlay {
+    opacity: 1;
+}
+
+.specs-overlay h4 {
+    color: #1a6fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.spec-item {
+    color: #e0e0e0;
+    font-size: 14px;
+    text-align: center;
+    border-bottom: 1px solid #2a2a2a;
+    width: 100%;
+    padding-bottom: 8px;
+}
+
+.spec-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.spec-item span {
+    color: #aaaaaa;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 2px;
+}

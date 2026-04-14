@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HexStore - Quiénes Somos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="img/logo.png">
+</head>
+
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="img/logo.png" alt="HexStore">
+            HexStore
+        </a>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="quienes-somos.html" class="activo">Quiénes Somos</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECCIÓN QUIÉNES SOMOS -->
+    <section class="sobre-nosotros hero-quienes hero-pagina">
+        <h1>¿Quiénes Somos?</h1>
+        <p>
+            HexStore es una tienda especializada en tarjetas gráficas fundada en 2019
+            por un grupo de entusiastas del hardware. Nos cansamos de encontrar precios
+            abusivos y poca asesoría al comprar una GPU, así que decidimos crear algo diferente.
+        </p>
+        <p>
+            Hoy contamos con más de 5,000 clientes satisfechos, un equipo de especialistas
+            en hardware y alianzas con las principales marcas del mercado como NVIDIA y AMD.
+        </p>
+    </section>
+
+    <!-- MISIÓN Y VISIÓN -->
+    <section class="mision-vision">
+        <h2>Misión y Visión</h2>
+        <div class="mv-grid">
+
+            <div class="mv-card">
+                <h3>🎯 Misión</h3>
+                <p>
+                    Nuestra misión es hacer que las tarjetas gráficas de alto rendimiento estén
+                    al alcance de todos: desde el gamer que busca su primera GPU, hasta el
+                    profesional que necesita potencia para diseño o inteligencia artificial.
+                    Lo logramos ofreciendo precios justos, asesoría honesta y un servicio
+                    postventa que realmente resuelve problemas.
+                </p>
+            </div>
+
+            <div class="mv-card">
+                <h3>🔭 Visión</h3>
+                <p>
+                    Ser la tienda de tarjetas gráficas más confiable de Latinoamérica para el
+                    año 2030. Queremos construir un espacio donde los entusiastas y profesionales
+                    no solo encuentren productos, sino también comunidad, conocimiento y el
+                    respaldo de expertos que los acompañen en cada compra.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- VALORES -->
+    <section class="valores">
+        <h2>Nuestros Valores</h2>
+        <div class="lista-valores">
+
+            <div class="valor-item">
+                <span>⚡</span>
+                <p>Velocidad</p>
+            </div>
+
+            <div class="valor-item">
+                <span>🔍</span>
+                <p>Transparencia</p>
+            </div>
+
+            <div class="valor-item">
+                <span>🛡️</span>
+                <p>Confiabilidad</p>
+            </div>
+
+            <div class="valor-item">
+                <span>🧠</span>
+                <p>Experiencia</p>
+            </div>
+
+            <div class="valor-item">
+                <span>🌎</span>
+                <p>Comunidad</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 HexStore — Todos los derechos reservados</p>
+        <p>
+            <a href="index.html">Inicio</a> |
+            <a href="quienes-somos.html">Quiénes Somos</a> |
+            <a href="catalogo.html">Catálogo</a></li> |
+            <a href="contacto.html">Contacto</a></li>
+        </p>
+    </footer>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button id="btnArriba" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">▲</button>
+
+    <!-- SCRIPT: mostrar/ocultar el botón según el scroll -->
+    <script>
+        window.onscroll = function () {
+            var boton = document.getElementById("btnArriba");
+            if (window.scrollY > 100) {
+                boton.style.display = "block";
+            } else {
+                boton.style.display = "none";
+            }
+        };
+    </script>
+
+</body>
+
+</html>

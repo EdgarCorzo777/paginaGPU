@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HexStore - Contacto</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="img/logo.png">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="img/logo.png" alt="HexStore">
+            HexStore
+        </a>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="contacto.html" class="activo">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-pagina hero-contacto">
+        <h1>Contáctanos</h1>
+        <p>¿Tienes dudas? Estamos aquí para asesorarte.</p>
+    </section>
+
+    <section class="seccion-contacto">
+        <div class="formulario-contenedor">
+            <form action="#">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" placeholder="Tu nombre..." required>
+
+                <label for="email">Correo Electrónico</label>
+                <input type="email" id="email" placeholder="tu@email.com" required>
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" rows="5" placeholder="¿En qué podemos ayudarte?"></textarea>
+
+                <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DEL MAPA -->
+    <section class="seccion-mapa">
+        <h2 style="text-align: center; margin-bottom: 20px;">Nuestra Ubicación</h2>
+        <div class="mapa-contenedor">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15667.334873828466!2d-74.79206635839894!3d10.975920651418008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef42d644b215555%3A0x2297a344620be3e4!2sParque%20Central!5e0!3m2!1ses!2sco!4v1776119459122!5m2!1ses!2sco"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+
+    <footer>
+
+        <p>© 2025 HexStore — Todos los derechos reservados</p>
+        <p>
+            <a href="index.html">Inicio</a> |
+            <a href="quienes-somos.html">Quiénes Somos</a> |
+            <a href="catalogo.html">Catálogo</a></li> |
+            <a href="contacto.html">Contacto</a></li>
+        </p>
+    </footer>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button id="btnArriba" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">▲</button>
+
+    <!-- SCRIPT: mostrar/ocultar el botón según el scroll -->
+    <script>
+        window.onscroll = function () {
+            var boton = document.getElementById("btnArriba");
+            if (window.scrollY > 100) {
+                boton.style.display = "block";
+            } else {
+                boton.style.display = "none";
+            }
+        };
+    </script>
+</body>
+
+</html>
